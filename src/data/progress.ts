@@ -26,3 +26,15 @@ export const mockProgress: Progress = {
   dailyXpGoal: 20,
   completedPlanItems: ["lesson"],
 };
+
+export type LessonFeedback = {
+  label: string;
+  rating: "Excellent" | "Great" | "Good";
+};
+
+/** Hardcoded until the AI teacher can score a real session */
+export const mockLessonFeedback: LessonFeedback[] = [
+  { label: "Speaking", rating: "Excellent" },
+  { label: "Pronunciation", rating: "Great" },
+  { label: "Grammar", rating: "Good" },
+];

@@ -87,7 +87,7 @@ export default function LearnScreen() {
                 status={getMockLessonStatus(index)}
                 image={lesson.image}
                 meta={`${lesson.durationMinutes} min • ${lesson.xpReward} XP`}
-                onPress={() => router.push({ pathname: "/lesson/[id]", params: { id: lesson.id } })}
+                onPress={() => router.push({ pathname: "/learn/lesson/[id]", params: { id: lesson.id } })}
               />
             ))}
           </View>

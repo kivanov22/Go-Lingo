@@ -6,7 +6,8 @@ import type {
   VocabularyItem,
 } from "@/types/learning";
 
-import { getLanguage } from "./languages";
+import { getLanguage, languages } from "./languages";
+import { topics, topicWords, type Topic } from "./lesson-topics";
 
 /** Builds the AI teacher prompt used by future audio Vision Agent lessons. */
 function createTeacherPrompt(
@@ -79,7 +80,7 @@ const bgPhrases: Phrase[] = [
   { id: "bg-p2", text: "Приятно ми е.", translation: "Nice to meet you.", pronunciation: "pree-YAHT-noh mee eh" },
 ];
 
-export const lessons: Lesson[] = [
+const baseLessons: Lesson[] = [
   // Spanish
   {
     id: "es-greetings-audio",
@@ -88,6 +89,7 @@ export const lessons: Lesson[] = [
     title: "Say Hello",
     description: "Practice greetings out loud with your AI teacher.",
     type: "audio",
+    image: "mascotWelcome",
     difficulty: "beginner",
     durationMinutes: 5,
     xpReward: 20,
@@ -111,6 +113,7 @@ export const lessons: Lesson[] = [
     title: "Greetings Review",
     description: "Review the key greeting words.",
     type: "vocabulary",
+    image: "mascotLogo",
     difficulty: "beginner",
     durationMinutes: 3,
     xpReward: 10,
@@ -138,6 +141,7 @@ export const lessons: Lesson[] = [
     title: "Say Hello",
     description: "Practice greetings out loud with your AI teacher.",
     type: "audio",
+    image: "mascotWelcome",
     difficulty: "beginner",
     durationMinutes: 5,
     xpReward: 20,
@@ -161,6 +165,7 @@ export const lessons: Lesson[] = [
     title: "Greetings Review",
     description: "Review the key greeting words.",
     type: "vocabulary",
+    image: "mascotLogo",
     difficulty: "beginner",
     durationMinutes: 3,
     xpReward: 10,
@@ -188,6 +193,7 @@ export const lessons: Lesson[] = [
     title: "Say Hello",
     description: "Practice greetings out loud with your AI teacher.",
     type: "audio",
+    image: "mascotWelcome",
     difficulty: "beginner",
     durationMinutes: 5,
     xpReward: 20,
@@ -211,6 +217,7 @@ export const lessons: Lesson[] = [
     title: "Greetings Review",
     description: "Review the key greeting words.",
     type: "vocabulary",
+    image: "mascotLogo",
     difficulty: "beginner",
     durationMinutes: 3,
     xpReward: 10,
@@ -238,6 +245,7 @@ export const lessons: Lesson[] = [
     title: "Say Hello",
     description: "Practice greetings out loud with your AI teacher.",
     type: "audio",
+    image: "mascotWelcome",
     difficulty: "beginner",
     durationMinutes: 5,
     xpReward: 20,
@@ -261,6 +269,7 @@ export const lessons: Lesson[] = [
     title: "Greetings Review",
     description: "Review the key greeting words.",
     type: "vocabulary",
+    image: "mascotLogo",
     difficulty: "beginner",
     durationMinutes: 3,
     xpReward: 10,
@@ -288,6 +297,7 @@ export const lessons: Lesson[] = [
     title: "Say Hello",
     description: "Practice greetings out loud with your AI teacher.",
     type: "audio",
+    image: "mascotWelcome",
     difficulty: "beginner",
     durationMinutes: 5,
     xpReward: 20,
@@ -311,6 +321,7 @@ export const lessons: Lesson[] = [
     title: "Greetings Review",
     description: "Review the key greeting words.",
     type: "vocabulary",
+    image: "mascotLogo",
     difficulty: "beginner",
     durationMinutes: 3,
     xpReward: 10,
@@ -330,6 +341,64 @@ export const lessons: Lesson[] = [
     teacherPrompt: createTeacherPrompt("bg", "reviewing greeting vocabulary", "Здравей! Let's review."),
   },
 ];
+
+/** Builds the topic lessons (café, travel, ...) from the word tables in lesson-topics.ts */
+function createTopicLesson(code: LanguageCode, topic: Topic): Lesson {
+  const language = getLanguage(code)?.name ?? code;
+  const id = `${code}-${topic.key}`;
+
+  const vocabulary: VocabularyItem[] = topicWords[code][topic.key].map(
+    ([word, translation, pronunciation], index) => ({
+      id: `${id}-${index + 1}`,
+      word,
+      translation,
+      pronunciation,
+    }),
+  );
+  const [first, second] = vocabulary;
+
+  return {
+    id,
+    unitId: `${code}-unit-1`,
+    languageCode: code,
+    title: topic.title,
+    description: topic.description,
+    type: topic.type,
+    image: topic.image,
+    difficulty: "beginner",
+    durationMinutes: topic.durationMinutes,
+    xpReward: topic.xpReward,
+    goals: [topic.goal, `Learn ${vocabulary.length} new ${language} words`],
+    vocabulary,
+    phrases: [],
+    activities: [
+      {
+        id: `${id}-a1`,
+        type: "multiple-choice",
+        prompt: `What does "${first.word}" mean?`,
+        options: vocabulary.map((item) => item.translation),
+        correctAnswer: first.translation,
+      },
+      {
+        id: `${id}-a2`,
+        type: "translate",
+        prompt: `Translate: ${second.translation}`,
+        answer: second.word,
+      },
+    ],
+    teacherPrompt: createTeacherPrompt(
+      code,
+      topic.title.toLowerCase(),
+      `Let's practice "${topic.title}" in ${language}. Ready?`,
+    ),
+  };
+}
+
+const topicLessons: Lesson[] = languages.flatMap((language) =>
+  topics.map((topic) => createTopicLesson(language.code, topic)),
+);
+
+export const lessons: Lesson[] = [...baseLessons, ...topicLessons];
 
 export function getLessonById(id: string): Lesson | undefined {
   return lessons.find((lesson) => lesson.id === id);

@@ -44,10 +44,16 @@ export default function Home() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20 }}
         showsVerticalScrollIndicator={false}
       >
-        <HomeHeader language={language} userName={user?.firstName} streak={mockProgress.streak} />
-
+        <HomeHeader
+          language={language}
+          userName={user?.firstName}
+          streak={mockProgress.streak}
+        />
         <View className="mt-3">
-          <DailyGoalCard xp={mockProgress.xpToday} goal={mockProgress.dailyXpGoal} />
+          <DailyGoalCard
+            xp={mockProgress.xpToday}
+            goal={mockProgress.dailyXpGoal}
+          />
         </View>
 
         {unit && lesson && (
@@ -79,7 +85,8 @@ export default function Home() {
 }
 
 function buildTodayPlan(lesson: Lesson): PlanItem[] {
-  const isCompleted = (id: PlanItemId) => mockProgress.completedPlanItems.includes(id);
+  const isCompleted = (id: PlanItemId) =>
+    mockProgress.completedPlanItems.includes(id);
 
   return [
     {

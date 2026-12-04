@@ -65,6 +65,7 @@ function RootNavigator() {
       </Stack.Protected>
       <Stack.Protected guard={isSignedIn === true && hasLanguage}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="lesson/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={isSignedIn === true}>
         <Stack.Screen name="language" />

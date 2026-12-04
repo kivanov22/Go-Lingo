@@ -4,6 +4,15 @@ export type LessonType = "video" | "audio" | "chat" | "vocabulary";
 
 export type Difficulty = "beginner" | "elementary";
 
+/** Keys of the lesson artwork in constants/images.ts */
+export type LessonImage =
+  | "earth"
+  | "mascotLogo"
+  | "mascotWelcome"
+  | "palace"
+  | "streakFire"
+  | "treasure";
+
 export type Language = {
   code: LanguageCode;
   name: string;
@@ -67,6 +76,7 @@ export type Lesson = {
   title: string;
   description: string;
   type: LessonType;
+  image: LessonImage;
   difficulty: Difficulty;
   durationMinutes: number;
   xpReward: number;

@@ -6,6 +6,14 @@ import streakFire from "../../assets/images/streak-fire.png";
 import treasure from "../../assets/images/treasure.png";
 
 export const images = {
+  /** Placeholder room photo from Unsplash, shown behind the AI teacher in lessons */
+  teacherRoom: {
+    uri: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&h=1200&fit=crop&q=70",
+  },
+  /** Placeholder photo from Unsplash for learners without a profile picture */
+  learner: {
+    uri: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=450&fit=crop&crop=faces",
+  },
   earth,
   mascotLogo,
   mascotWelcome,

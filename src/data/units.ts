@@ -1,46 +1,33 @@
 import type { LanguageCode, Unit } from "@/types/learning";
 
+import { topics } from "./lesson-topics";
+
+/** The two greeting lessons followed by the topic lessons (see lessons.ts) */
+function createLessonIds(code: LanguageCode): string[] {
+  return [
+    `${code}-greetings-audio`,
+    `${code}-greetings-vocab`,
+    ...topics.map((topic) => `${code}-${topic.key}`),
+  ];
+}
+
+function createUnit(code: LanguageCode): Unit {
+  return {
+    id: `${code}-unit-1`,
+    languageCode: code,
+    order: 1,
+    title: "Everyday Basics",
+    description: "Greetings, cafés, travel and the people around you.",
+    lessonIds: createLessonIds(code),
+  };
+}
+
 export const units: Unit[] = [
-  {
-    id: "es-unit-1",
-    languageCode: "es",
-    order: 1,
-    title: "Greetings",
-    description: "Say hello and introduce yourself.",
-    lessonIds: ["es-greetings-audio", "es-greetings-vocab"],
-  },
-  {
-    id: "fr-unit-1",
-    languageCode: "fr",
-    order: 1,
-    title: "Greetings",
-    description: "Say hello and introduce yourself.",
-    lessonIds: ["fr-greetings-audio", "fr-greetings-vocab"],
-  },
-  {
-    id: "de-unit-1",
-    languageCode: "de",
-    order: 1,
-    title: "Greetings",
-    description: "Say hello and introduce yourself.",
-    lessonIds: ["de-greetings-audio", "de-greetings-vocab"],
-  },
-  {
-    id: "ja-unit-1",
-    languageCode: "ja",
-    order: 1,
-    title: "Greetings",
-    description: "Say hello and introduce yourself.",
-    lessonIds: ["ja-greetings-audio", "ja-greetings-vocab"],
-  },
-  {
-    id: "bg-unit-1",
-    languageCode: "bg",
-    order: 1,
-    title: "Greetings",
-    description: "Say hello and introduce yourself.",
-    lessonIds: ["bg-greetings-audio", "bg-greetings-vocab"],
-  },
+  createUnit("es"),
+  createUnit("fr"),
+  createUnit("de"),
+  createUnit("ja"),
+  createUnit("bg"),
 ];
 
 export function getUnitsByLanguage(code: LanguageCode): Unit[] {
